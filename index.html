@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angka Penting - Pak Fadli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+            overflow-x: hidden;
+        }
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+        .notif {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s forwards;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notifikasi -->
+    <div id="notif-box" class="notif"></div>
+
+    <!-- HALAWAN AWAL -->
+    <div id="page-welcome" class="page active">
+        <div class="text-center p-10 rounded-3xl card-shadow max-w-lg w-full" style="background-color: #A6FF96;">
+            <!-- Logo 3D Kontekstual (Mikrometer Sekrup / Penggaris) -->
+            <div class="mb-6 flex justify-center">
+                <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 7V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7Z" stroke="#2D3436" stroke-width="1.5"/>
+                    <path d="M7 5V9M11 5V7M15 5V9M19 5V7" stroke="#2D3436" stroke-width="1.5" stroke-linecap="round"/>
+                    <rect x="6" y="12" width="12" height="3" rx="1" fill="#2D3436" fill-opacity="0.2" stroke="#2D3436" stroke-width="1"/>
+                </svg>
+            </div>
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2 leading-tight">ANGKA PENTING</h1>
+            <p class="text-lg font-medium text-gray-700 mb-8 italic">Desain by Pak Fadli</p>
+            <button onclick="showPage('page-home')" class="bg-white text-gray-800 px-8 py-3 rounded-full font-bold text-xl hover:bg-gray-100 transition btn-bounce card-shadow">
+                Masuk Ke Menu Home
+            </button>
+        </div>
+    </div>
+
+    <!-- HALAMAN HOME -->
+    <div id="page-home" class="page">
+        <h2 class="text-3xl font-bold mb-10 text-gray-800">Menu Utama</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full">
+            <!-- Menu Aturan -->
+            <div onclick="showPage('page-materi')" class="cursor-pointer p-8 rounded-3xl card-shadow transition hover:-translate-y-2 flex flex-col items-center text-center" style="background-color: #FFA1F5;">
+                <div class="text-5xl mb-4">📜</div>
+                <h3 class="text-2xl font-bold text-white">Aturan Angka Penting</h3>
+            </div>
+            <!-- Menu Latihan -->
+            <div onclick="showPage('page-pre-kuis')" class="cursor-pointer p-8 rounded-3xl card-shadow transition hover:-translate-y-2 flex flex-col items-center text-center" style="background-color: #BC7AF9;">
+                <div class="text-5xl mb-4">✍️</div>
+                <h3 class="text-2xl font-bold text-white">Latihan Soal</h3>
+            </div>
+        </div>
+        <button onclick="showPage('page-welcome')" class="mt-12 text-gray-600 font-semibold underline">Kembali ke Halaman Utama</button>
+    </div>
+
+    <!-- HALAMAN MATERI -->
+    <div id="page-materi" class="page">
+        <div class="bg-white p-8 rounded-3xl card-shadow max-w-3xl w-full overflow-y-auto max-h-[80vh]">
+            <h2 class="text-2xl font-bold mb-6 border-b pb-2">Aturan Angka Penting</h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed">
+                <p class="font-semibold">1. Semua angka bukan nol adalah angka penting (AP).</p>
+                <ul class="list-disc ml-6 space-y-1">
+                    <li>47,5 cm = 3 AP</li>
+                    <li>41,27 gram = 4 AP</li>
+                    <li>4,2685 kg = 5 AP</li>
+                    <li>156,25 m = 5 AP</li>
+                    <li>112567 km = 6 AP</li>
+                </ul>
+                <p class="font-semibold mt-4">2. Angka nol yang terletak di antara angka bukan nol adalah AP.</p>
+                <ul class="list-disc ml-6">
+                    <li>205 m = 3 AP</li>
+                    <li>1,008 kg = 4 AP</li>
+                </ul>
+                <p class="font-semibold mt-4">3. Angka nol di sebelah kanan angka bukan nol tanpa tanda desimal bukan AP (kecuali diberi tanda khusus).</p>
+                <ul class="list-disc ml-6">
+                    <li>5000 kg = 1 AP</li>
+                    <li>50<u>0</u>0 kg = 3 AP (tanda garis bawah)</li>
+                </ul>
+                <p class="font-semibold mt-4">4. Angka nol di sebelah kiri angka bukan nol bukan AP.</p>
+                <ul class="list-disc ml-6">
+                    <li>0,005 kg = 1 AP</li>
+                    <li>0,025 m = 2 AP</li>
+                </ul>
+            </div>
+        </div>
+        <button onclick="showPage('page-home')" class="mt-8 bg-gray-800 text-white px-6 py-2 rounded-full font-bold">Kembali</button>
+    </div>
+
+    <!-- HALAMAN PRE-KUIS -->
+    <div id="page-pre-kuis" class="page">
+        <div class="bg-white p-8 rounded-3xl card-shadow max-w-md w-full">
+            <h2 class="text-2xl font-bold mb-6 text-center">Data Peserta</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nama Kelompok</label>
+                    <input type="text" id="group-name" class="w-full p-3 mt-1 border rounded-xl focus:ring-2 focus:ring-purple-400 outline-none" placeholder="Masukkan nama kelompok...">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Kelas</label>
+                    <input type="text" id="class-name" class="w-full p-3 mt-1 border rounded-xl focus:ring-2 focus:ring-purple-400 outline-none" placeholder="Contoh: X MIPA 1">
+                </div>
+                <button onclick="startQuiz()" class="w-full py-3 rounded-xl font-bold text-white transition btn-bounce" style="background-color: #BC7AF9;">Mulai Kuis</button>
+            </div>
+        </div>
+        <button onclick="showPage('page-home')" class="mt-8 text-gray-600 underline">Batal</button>
+    </div>
+
+    <!-- HALAMAN KUIS -->
+    <div id="page-quiz" class="page">
+        <div class="bg-white p-8 rounded-3xl card-shadow max-w-2xl w-full">
+            <div class="flex justify-between items-center mb-6">
+                <span id="quiz-progress" class="text-sm font-bold text-purple-600">Soal 1/10</span>
+                <span id="quiz-score-live" class="text-sm font-bold text-gray-500">Skor: 0</span>
+            </div>
+            <div id="question-container">
+                <p id="question-text" class="text-xl font-semibold mb-6">Memuat soal...</p>
+                <div id="options-container" class="grid grid-cols-1 gap-3">
+                    <!-- Tombol opsi akan dimuat di sini -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN HASIL -->
+    <div id="page-result" class="page">
+        <div class="bg-white p-10 rounded-3xl card-shadow max-w-md w-full text-center">
+            <h2 class="text-3xl font-extrabold mb-6 text-gray-800">Hasil Akhir</h2>
+            <div id="result-info" class="mb-6 space-y-2 text-left bg-gray-50 p-4 rounded-2xl">
+                <!-- Info kelompok akan tampil di sini -->
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <div class="p-4 bg-green-100 rounded-2xl">
+                    <p class="text-xs text-green-600 font-bold uppercase">Benar</p>
+                    <p id="res-correct" class="text-2xl font-black text-green-700">0</p>
+                </div>
+                <div class="p-4 bg-red-100 rounded-2xl">
+                    <p class="text-xs text-red-600 font-bold uppercase">Salah</p>
+                    <p id="res-wrong" class="text-2xl font-black text-red-700">0</p>
+                </div>
+            </div>
+            <div class="p-6 bg-purple-100 rounded-2xl mb-8">
+                <p class="text-sm text-purple-600 font-bold uppercase">Total Nilai</p>
+                <p id="res-total" class="text-5xl font-black text-purple-700">0</p>
+            </div>
+            <p class="text-sm text-gray-500 mb-6 font-medium animate-pulse">📸 Silakan screenshot hasil kuis ini!</p>
+            <button onclick="resetQuiz()" class="w-full py-3 bg-gray-800 text-white rounded-xl font-bold hover:bg-black transition">Kembali ke Awal</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Bilangan 356 memiliki berapa angka penting?", o: ["1", "2", "3", "4", "5"], a: 2 },
+            { q: "Dalam bilangan 987654, jumlah angka pentingnya adalah...", o: ["3", "4", "5", "6", "7"], a: 3 },
+            { q: "Hasil pengukuran 0,00450 kg memiliki berapa angka penting?", o: ["2", "3", "4", "5", "6"], a: 1 },
+            { q: "Bilangan 100,05 m memiliki jumlah angka penting sebanyak...", o: ["2", "3", "4", "5", "6"], a: 3 },
+            { q: "Berapa angka penting dalam 4,50 x 10^3?", o: ["1", "2", "3", "4", "5"], a: 2 },
+            { q: "Angka 7000 jika tanpa tanda khusus memiliki angka penting sebanyak...", o: ["1", "2", "3", "4", "5"], a: 0 },
+            { q: "Bilangan 1,200 gram memiliki...", o: ["1 AP", "2 AP", "3 AP", "4 AP", "5 AP"], a: 3 },
+            { q: "Hasil dari 2,5 x 2,0 menurut aturan angka penting adalah... (5.0)", o: ["5", "5,0", "5,00", "0,5", "50"], a: 1 },
+            { q: "Pada angka 0,02030, manakah yang merupakan angka penting?", o: ["2, 3", "2, 0, 3", "2, 0, 3, 0", "0, 2, 0, 3", "Semua"], a: 2 },
+            { q: "Bilangan 50.000 dengan tanda garis bawah pada nol kedua (50<u>0</u>00) memiliki...", o: ["2 AP", "3 AP", "4 AP", "5 AP", "1 AP"], a: 1 }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function showNotif(msg, type) {
+            const box = document.getElementById('notif-box');
+            box.innerText = msg;
+            box.style.display = 'block';
+            box.style.backgroundColor = type === 'correct' ? '#4ade80' : '#f87171';
+            
+            setTimeout(() => {
+                box.style.display = 'none';
+            }, 1500);
+        }
+
+        function startQuiz() {
+            const group = document.getElementById('group-name').value;
+            const className = document.getElementById('class-name').value;
+            if(!group || !className) {
+                alert("Harap isi Nama Kelompok dan Kelas!");
+                return;
+            }
+            currentQuestion = 0;
+            score = 0;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            loadQuestion();
+            showPage('page-quiz');
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('quiz-progress').innerText = `Soal ${currentQuestion + 1}/10`;
+            document.getElementById('quiz-score-live').innerText = `Skor: ${score}`;
+            document.getElementById('question-text').innerText = q.q;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.o.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 text-left border-2 border-gray-100 rounded-2xl hover:border-purple-400 hover:bg-purple-50 transition font-medium";
+                btn.innerText = `${String.fromCharCode(65 + index)}. ${opt}`;
+                btn.onclick = () => checkAnswer(index);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(index) {
+            const correct = questions[currentQuestion].a;
+            if(index === correct) {
+                showNotif("✨ Luar Biasa! Jawaban Tepat!", "correct");
+                score += 10;
+                correctAnswers++;
+            } else {
+                showNotif("❌ Oops! Masih Kurang Tepat.", "wrong");
+                wrongAnswers++;
+            }
+
+            currentQuestion++;
+            if(currentQuestion < questions.length) {
+                setTimeout(loadQuestion, 500);
+            } else {
+                setTimeout(showResult, 500);
+            }
+        }
+
+        function showResult() {
+            document.getElementById('res-correct').innerText = correctAnswers;
+            document.getElementById('res-wrong').innerText = wrongAnswers;
+            document.getElementById('res-total').innerText = score;
+            
+            const group = document.getElementById('group-name').value;
+            const className = document.getElementById('class-name').value;
+            document.getElementById('result-info').innerHTML = `
+                <p><strong>Kelompok:</strong> ${group}</p>
+                <p><strong>Kelas:</strong> ${className}</p>
+                <p><strong>Waktu Selesai:</strong> ${new Date().toLocaleString('id-ID')}</p>
+            `;
+            
+            showPage('page-result');
+        }
+
+        function resetQuiz() {
+            document.getElementById('group-name').value = "";
+            document.getElementById('class-name').value = "";
+            showPage('page-welcome');
+        }
+    </script>
+</body>
+</html>
+
